@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Delwin — Year One</title>
+  <meta name="description"
+    content="A minimalist milestone album celebrating Delwin's first year of life, from December 14, 2025 to December 14, 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="db.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to milestones</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-mark">
+        <span class="monogram" aria-hidden="true">D</span>
+        <div class="brand-text">
+          <span class="brand-title" id="header-child-name">Delwin</span>
+          <span class="brand-subtitle">Year One Archive</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Album controls">
+        <button type="button" class="btn btn-ghost" id="btn-export" title="Download an offline keepsake backup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Backup</span>
+        </button>
+        <label class="btn btn-ghost file-btn" title="Restore an album backup file">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Restore</span>
+          <input type="file" id="input-import" accept="application/json" class="sr-only">
+        </label>
+        <button type="button" class="btn btn-ghost" id="btn-settings" aria-label="Album settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Details</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-add-milestone">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          <span>Add Milestone</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-meta">
+        <span class="eyebrow" id="hero-edition">First Birthday Edition · December 14, 2026</span>
+        <span class="hairline" aria-hidden="true"></span>
+      </div>
+      <h1 class="hero-title" id="hero-title">
+        <span class="hero-name" id="hero-child-name">Delwin</span>
+        <span class="hero-of">The First Twelve Months</span>
+      </h1>
+      <p class="hero-lead" id="hero-dedication">
+        An archival collection of quiet mornings, first sounds, small triumphs, and every fleeting moment from day one
+        to age one.
+      </p>
+
+      <dl class="hero-stats" aria-label="First year summary">
+        <div class="stat-item">
+          <dt>Born</dt>
+          <dd id="stat-birthdate">December 14, 2025</dd>
+        </div>
+        <div class="stat-item">
+          <dt>Age Today</dt>
+          <dd id="stat-age">1 Year Old</dd>
+        </div>
+        <div class="stat-item">
+          <dt>Recorded Moments</dt>
+          <dd id="stat-count">7 Milestones</dd>
+        </div>
+        <div class="stat-item">
+          <dt>Days Celebrated</dt>
+          <dd id="stat-days">365 Days</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="controls-bar container" aria-label="Filter and view options">
+      <div class="chapter-filters" role="group" aria-label="Filter by chapter">
+        <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All Chapters</button>
+        <button type="button" class="filter-pill" data-filter="0-3" aria-pressed="false">0–3 Months</button>
+        <button type="button" class="filter-pill" data-filter="4-6" aria-pressed="false">4–6 Months</button>
+        <button type="button" class="filter-pill" data-filter="7-9" aria-pressed="false">7–9 Months</button>
+        <button type="button" class="filter-pill" data-filter="10-12" aria-pressed="false">10–12 Months</button>
+        <button type="button" class="filter-pill" data-filter="favorites" aria-pressed="false">Treasured</button>
+      </div>
+
+      <div class="view-controls">
+        <div class="view-toggle" role="group" aria-label="Layout view">
+          <button type="button" class="view-btn is-active" data-view="timeline" aria-pressed="true">
+            Timeline
+          </button>
+          <button type="button" class="view-btn" data-view="gallery" aria-pressed="false">
+            Gallery
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="album-section container" aria-label="Milestone album">
+      <div id="album-container" class="album-timeline" tabindex="-1"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">No milestones in this chapter yet.</p>
+        <p class="empty-desc">Add a photograph, date, and note to preserve a memory here.</p>
+        <button type="button" class="btn btn-primary" id="btn-empty-add">Record a Milestone</button>
+      </div>
+    </section>
+
+    <section class="wishes-section container" aria-labelledby="wishes-heading">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">First Birthday Keepsake</span>
+          <h2 id="wishes-heading" class="section-title">Letters for Future Delwin</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-toggle-wish-form" aria-expanded="false"
+          aria-controls="wish-form">
+          Leave a Note
+        </button>
+      </div>
+
+      <form id="wish-form" class="wish-form" hidden>
+        <div class="form-grid">
+          <div class="field">
+            <label for="wish-author">From</label>
+            <input type="text" id="wish-author" name="author" required maxlength="60"
+              placeholder="Auntie, Uncle, Grandma…">
+          </div>
+          <div class="field">
+            <label for="wish-relation">Relationship <span class="optional">(optional)</span></label>
+            <input type="text" id="wish-relation" name="relation" maxlength="40" placeholder="Uncle · December 2026">
+          </div>
+        </div>
+        <div class="field">
+          <label for="wish-message">Your Birthday Wish</label>
+          <textarea id="wish-message" name="message" rows="3" required maxlength="500"
+            placeholder="Write something he can read years from now…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="btn-cancel-wish">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Note</button>
+        </div>
+      </form>
+
+      <div id="wishes-list" class="wishes-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Crafted for <span id="footer-child-name">Delwin</span> · Stored locally in your browser ·
+        Export a backup anytime.</p>
+      <button type="button" class="btn-link" id="btn-print">Print Keepsake Edition</button>
+    </div>
+  </footer>
+
+  <!-- Lightbox / Detail Dialog -->
+  <dialog id="dialog-lightbox" class="dialog-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <header class="lightbox-topbar">
+        <div class="lightbox-meta-top">
+          <span id="lightbox-chapter" class="eyebrow">Chapter</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span id="lightbox-age" class="lightbox-age">Age</span>
+        </div>
+        <div class="lightbox-actions-top">
+          <button type="button" class="icon-btn" id="btn-lightbox-fav" aria-label="Mark as treasured"
+            aria-pressed="false" title="Mark as treasured">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-lightbox-edit" aria-label="Edit milestone"
+            title="Edit milestone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-lightbox-close" aria-label="Close milestone view" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="lightbox-body">
+        <figure class="lightbox-media-frame">
+          <div id="lightbox-media" class="lightbox-media"></div>
+        </figure>
+        <div class="lightbox-copy">
+          <time id="lightbox-date" class="lightbox-date"></time>
+          <h1 id="lightbox-title" class="lightbox-title" tabindex="-1"></h1>
+          <p id="lightbox-caption" class="lightbox-story"></p>
+          <div id="lightbox-audio-wrap" class="lightbox-audio-wrap" hidden>
+            <span class="eyebrow">Recorded Sound</span>
+            <audio id="lightbox-audio" controls class="lightbox-audio"></audio>
+          </div>
+          <div id="lightbox-details" class="lightbox-specs" hidden></div>
+        </div>
+      </div>
+
+      <footer class="lightbox-footer">
+        <button type="button" class="btn btn-ghost" id="btn-lightbox-prev">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Previous</span>
+        </button>
+        <span id="lightbox-counter" class="lightbox-counter">1 of 8</span>
+        <button type="button" class="btn btn-ghost" id="btn-lightbox-next">
+          <span>Next</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Add / Edit Milestone Dialog -->
+  <dialog id="dialog-editor" class="dialog-modal" closedby="closerequest" aria-labelledby="editor-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <h1 id="editor-title" class="modal-title">Record a Milestone</h1>
+        <button type="button" class="icon-btn" id="btn-editor-close" aria-label="Close form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+
+      <form id="milestone-form" class="modal-form">
+        <input type="hidden" id="edit-id" name="id">
+
+        <div class="field">
+          <label for="edit-title">Milestone Title</label>
+          <input type="text" id="edit-title" name="title" required maxlength="80"
+            placeholder="e.g., First Time Babbling" autofocus>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="edit-date">Date</label>
+            <input type="date" id="edit-date" name="date" required>
+          </div>
+          <div class="field">
+            <label for="edit-detail">Keepsake Detail <span class="optional">(optional)</span></label>
+            <input type="text" id="edit-detail" name="detail" maxlength="60" placeholder="e.g., 7 lbs 6 oz · 6:42 AM">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edit-story">The Story</label>
+          <textarea id="edit-story" name="story" rows="4" required maxlength="1000"
+            placeholder="Describe the moment, where you were, and what made it unforgettable…"></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="edit-photo">Photo or Video <span class="optional">(optional)</span></label>
+            <div class="upload-box" id="photo-upload-box">
+              <input type="file" id="edit-photo" accept="image/*,video/*" class="upload-input">
+              <div id="photo-preview-wrap" class="upload-preview" hidden>
+                <img id="photo-preview-img" alt="Selected milestone preview" hidden>
+                <video id="photo-preview-video" controls muted playsinline hidden></video>
+                <button type="button" class="btn-link danger-link" id="btn-remove-photo">Remove media</button>
+              </div>
+              <div id="photo-placeholder-text" class="upload-prompt">
+                <span>Choose a photo or video, or drag it here</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="edit-audio">Voice / Babble Audio <span class="optional">(optional)</span></label>
+            <div class="upload-box">
+              <input type="file" id="edit-audio" accept="audio/*" class="upload-input">
+              <div id="audio-preview-wrap" class="upload-preview" hidden>
+                <span id="audio-file-name" class="audio-label">Audio attached</span>
+                <button type="button" class="btn-link danger-link" id="btn-remove-audio">Remove audio</button>
+              </div>
+              <div id="audio-placeholder-text" class="upload-prompt">
+                <span>Attach a short voice clip</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-ghost" id="btn-delete-milestone" hidden>Delete Milestone</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" id="btn-editor-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Milestone</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Album Details / Settings Dialog -->
+  <dialog id="dialog-settings" class="dialog-modal" closedby="any" aria-labelledby="settings-title">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <h1 id="settings-title" class="modal-title">Album Details</h1>
+        <button type="button" class="icon-btn" id="btn-settings-close" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </header>
+
+      <form id="settings-form" class="modal-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="setting-name">Child's Name</label>
+            <input type="text" id="setting-name" name="childName" required maxlength="40" autofocus>
+          </div>
+          <div class="field">
+            <label for="setting-birthdate">Date of Birth</label>
+            <input type="date" id="setting-birthdate" name="birthDate" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="setting-edition">Edition Line</label>
+          <input type="text" id="setting-edition" name="editionLabel" required maxlength="80">
+        </div>
+
+        <div class="field">
+          <label for="setting-dedication">Opening Dedication</label>
+          <textarea id="setting-dedication" name="dedication" rows="3" required maxlength="300"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-ghost" id="btn-reset-demo">Reset to Default Milestones</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-ghost" id="btn-settings-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Details</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+
+</html>
